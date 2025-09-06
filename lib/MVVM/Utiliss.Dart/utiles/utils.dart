@@ -1,0 +1,62 @@
+import 'package:another_flushbar/flushbar.dart';
+import 'package:another_flushbar/flushbar_route.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+class Utils2 {
+  static double averageRatings(List<int> ratings) {
+    int result = 0;
+    for (int i = 0; i < ratings.length; i++) {
+      result = result  + ratings[i];
+    }
+
+     // return (result / ratings.length).truncate();
+    return double.parse((result / ratings.length)
+        .toStringAsFixed(1)); //When the return type is double.
+    // return double.parse(
+    //     (result).toStringAsFixed(1)); //When want only 0 after the decimal.
+  }
+
+  static void onChangeField(
+      BuildContext context, FocusNode current, FocusNode nextFocus) {
+    current.unfocus();
+    FocusScope.of(context).requestFocus(nextFocus);
+  }
+
+  static toastmessage(String message) {
+    Fluttertoast.showToast(
+      msg: message,
+      backgroundColor: Colors.black,
+      textColor: Colors.white,
+      toastLength: Toast.LENGTH_LONG,
+    );
+  }
+
+  static void flushBarErrorMessage(String message, BuildContext context) {
+    showFlushbar(
+        context: context,
+        flushbar: Flushbar(
+          forwardAnimationCurve: Curves.decelerate,
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.all(15),
+          positionOffset: 20,
+          backgroundColor: Colors.red,
+          borderRadius: BorderRadius.circular(20),
+          duration: const Duration(seconds: 3),
+          flushbarPosition: FlushbarPosition.TOP,
+          message: message,
+          reverseAnimationCurve: Curves.easeInOut,
+          animationDuration: const Duration(milliseconds: 800),
+          icon: const Icon(
+            Icons.error,
+            size: 28,
+            color: Colors.white,
+          ),
+        )..show(context));
+  }
+
+  static snackBar(String message, BuildContext context) {
+    return ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(backgroundColor: Colors.red, content: Text(message)));
+  }
+}
